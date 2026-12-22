@@ -213,7 +213,7 @@ Choose `SLICE MODE` and `SLICES` on **CAPTURE** before detailed editing. **Chang
 - `AUTO` looks for attacks across frequency bands. Raise `AUTO SENSE` for quieter attacks. The slicer can divide long gaps when it finds too few hits.
 - `KEYS` uses grid cuts. Select a slice on **SLICE** and tap `PLAY SLICE` to make it the note source. Play it chromatically around MIDI note 60.
 
-For sequential pads in `GRID` or `AUTO`, use **Pad Perform → Custom → Edit Note Map → Chromatic C1**. A01 starts at MIDI note 36. The map repeats after the slice count, up to 64 slices across A01 to D16.
+For sequential pads in `GRID` or `AUTO`, select **Pad Bank A** on the MPC and set **Practice > Pad Mode** to **Chops**. With the [Chromatic C1 note map](../README.md#set-up-the-pads), A01 sends MIDI note 36. The map repeats after the slice count, up to 64 slices across A01 to D16. The bank buttons on **Export** choose where to save slices, not which bank you're playing.
 
 On **SLICE**, select a chop with `SLICE` or a mapped pad. Use `VIEW` to switch between `ALL` and `ZOOM`. Adjust `START` and `END` with the controls or markers, then check the neighboring chops because boundaries can be shared. `PITCH`, `LEVEL`, `REVERSE` and `LOOP` apply to the selected slice. `GRID SHIFT` moves the layout; `PLAY MODE` (`CHOKE`, `POLY`, `GATE`) is shared across sampler voices. `NORMALIZE` adjusts the **whole sample** toward a peak of -0.5 dBFS, not just the selected slice.
 

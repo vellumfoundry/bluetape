@@ -4,7 +4,7 @@
 
 With **Rec Buffer** on, you can grab the last four bars and play them on the pads. Or loop a guitar part and slow it down without changing the pitch.
 
-[Install](#install) · [See all six pages](docs/features.md) · [Compatibility](docs/testing.md)
+[Install](#install) · [Set up the pads](#set-up-the-pads) · [See all six pages](docs/features.md) · [Compatibility](docs/testing.md)
 
 ## Install
 
@@ -26,12 +26,25 @@ BlueTape keeps the name **BT Sampler** on the MPC so existing projects can find 
 
 </details>
 
+## Set up the pads
+
+If BlueTape opens on **C01 to C16**, press **Pad Bank A** on the MPC. The MPC chooses the bank. If the pads now play the chops in order, you're done. You can skip pad setup for Bluetooth playback.
+
+If the pads skip slices or start on the wrong one, check the **BT Sampler** track's note map:
+
+1. Press **Notes** on the Live III or tap **Pad Perform** in the Track section of **Main**.
+2. Tap **Custom**. Look at the bottom row of Bank A. If it reads **C1, C♯1, D1, D♯1** and matches [this layout](docs/img/pad-perform.png), no edits are needed.
+3. If the layout differs, tap **Edit Note Map**. Press the bottom-left pad (**A01**) or select it in the **Pad** field. Choose **Chromatic C1** under **Presets**. This sets the whole map, not just A01.
+4. Verify **A01 = C1 (MIDI note 36)** and **A02 = C♯1**, then close Pad Perform.
+
+To check the result, set **Practice > Pad Mode** to **Chops**. With a fresh **Grid** or **Auto** grab, open **Slice** and press **A01**, then **A02**. You should see slices **1**, then **2**.
+
 ## Your first kit
 
 ![Speaker on the MPC Live III with both Bluetooth level meters active and nine seconds recorded](docs/img/speaker.png)
 
 - **Speaker:** Start with the volume low. Turn Bluetooth on if needed. Tap **Pair Mode**, select the MPC on your phone, then turn Pair Mode off. Leave **Rec Buffer** on and play some music.
-- **Capture:** Let a few bars go by. Tap **Grab**. Try the pads or tap **Play Slice** on Slice. For sequential pads, set Pad Perform to **Chromatic C1** (A01 = MIDI note 36).
+- **Capture:** Let a few bars go by. Tap **Grab**. Try the [pads](#set-up-the-pads) or tap **Play Slice** on Slice.
 - **Export:** Choose **Grab** and **New Kit**. Check the drive, tap **Export to MPC**, then open the saved `.xpm` in the MPC browser. Keep the WAV files with it.
 
 ## Playing along

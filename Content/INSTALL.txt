@@ -12,9 +12,23 @@ can still find it. Look for the cassette in the plugin browser.
    Create VST2 Plugins if needed. Keep the folder name and contents intact.
 3. Connect the drive. Save your work, restart the MPC, then open an
    instrument track and select External Plugins > BT Sampler.
-4. Start with the volume low. On Speaker, switch on Bluetooth and Pair Mode.
+4. If the pads show C01 to C16, press Pad Bank A on the MPC. For Bluetooth
+   playback alone you can skip pad setup.
+5. Start with the volume low. On Speaker, switch on Bluetooth and Pair Mode.
    Choose the MPC on your phone, then turn Pair Mode off and play audio.
-   On Capture, tap Grab. On Slice, tap Play Slice to hear the first chop.
+   On Capture, tap Grab. Try the pads or use Play Slice on the Slice tab.
+
+If the pads play the wrong slices
+
+1. Select the BT Sampler track. Press Notes on the Live III or tap
+   Pad Perform in the Track section of Main. Make sure Bank A is active.
+2. Tap Custom. Check the bottom row: A01 should be C1 (MIDI note 36),
+   followed by C#1, D1 and D#1. If the map is correct, skip step 3.
+3. Tap Edit Note Map. Press the bottom-left pad (A01) or select it in
+   the Pad field. Choose the Chromatic C1 preset to set the whole map,
+   not just A01. Tap Close.
+4. Set Practice > Pad Mode to Chops. With a fresh Grid or Auto grab,
+   open Slice. A01 and A02 should select slices 1 and 2 in order.
 
 No extra drive is required. Check the destination in Export before saving.
 For updates, back up projects and the plugin's Exports folder first.

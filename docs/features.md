@@ -36,7 +36,16 @@ Play the whole grab. Tune it, bring a part of the mix forward with **Stem Focus*
 
 Select a slice and use **Play Slice** to hear your edits. Adjust its start, end, level, pitch, reverse or loop. Choose Choke to cut off the previous voice, Poly to overlap voices, or Gate for held notes. Choose your slice mode, count and Auto sensitivity before fine edits: slicing again resets them. Sensitivity has no effect in Grid or Keys.
 
-For the hardware pads use **Pad Perform > Custom > Edit Note Map > Chromatic C1**. Banks A through D send MIDI notes 36 to 99. Set Practice's **Pad Mode** to Chops for normal sampling.
+If the MPC opens on **Bank C**, press **Pad Bank A** to start on the first chop. Set **Practice > Pad Mode** to **Chops**. With the [Chromatic C1 setup](../README.md#set-up-the-pads), banks A through D send MIDI notes 36 to 99.
+
+<details>
+<summary>Check the Bank A layout on the Live III</summary>
+
+The small label **A01** is the pad. **C1** is the note it sends. If the layout matches, leave **Edit Note Map** alone.
+
+![Pad Perform with Custom selected. Bank A starts at C1 on the bottom left and ends at D♯2 on the top right.](img/pad-perform.png)
+
+</details>
 
 ## Export
 
