@@ -1097,9 +1097,12 @@ inline VstIntPtr dispatcher(AEffect* e, VstInt32 opcode, VstInt32 index, VstIntP
             if (index < 0 || index >= count || ptr == nullptr) return 0;
             VstPinProperties* pin = static_cast<VstPinProperties*>(ptr);
             std::memset(pin, 0, sizeof(*pin));
-            std::snprintf(pin->label, sizeof(pin->label), "%s %d", opcode == effGetInputProperties ? "In" : "Out", index + 1);
-            if (index < 9999)
-                std::snprintf(pin->shortLabel, sizeof(pin->shortLabel), "%s%d", opcode == effGetInputProperties ? "In" : "Out", index + 1);
+            const char* prefix = opcode == effGetInputProperties ? "In" : "Out";
+            const int channel = index + 1;
+            std::snprintf(pin->label, sizeof(pin->label), "%s %d", prefix, channel);
+            // The eight-byte short label fits "Out", four digits and a terminator.
+            if (channel <= 9999)
+                std::snprintf(pin->shortLabel, sizeof(pin->shortLabel), "%s%d", prefix, channel);
             pin->flags = kVstPinIsActive;
             if ((index & 1) == 0 && index + 1 < count) pin->flags |= kVstPinIsStereo;
             return 1;
