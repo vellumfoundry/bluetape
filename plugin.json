@@ -1,0 +1,17 @@
+{
+  "name": "BT Sampler",
+  "manufacturer": "Vellum",
+  "version": "3.4.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "VQ6E",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Sampler",
+  "file32": "VST/bt-sampler-arm32.so",
+  "file64": "VST/bt-sampler-arm64.so",
+  "description": "BlueTape streams music from your phone to your MPC over Bluetooth. Grab a sample, chop it to pads or slow down a loop.",
+  "author": "Vellum",
+  "url": "https://github.com/vellumfoundry",
+  "license": "MIT"
+}

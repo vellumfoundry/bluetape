@@ -1,0 +1,15 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Read the Bluetooth indicator
+    accDescr: The indicator shows the highest priority active state. Read the status text for details.
+    Listen{"Plugin listening?"} -- "No" --> Idle["0: Off or idle<br/>Read the status text"]
+    Listen -- "Yes" --> Audio{"Streaming?"}
+    Audio -- "Yes" --> Stream["3: Streaming"]
+    Audio -- "No" --> Device{"Connected?"}
+    Device -- "Yes" --> Conn["2: Connected"]
+    Device -- "No" --> Pair{"Pairing active?"}
+    Pair -- "Yes" --> Visible["1: Pairing"]
+    Pair -- "No" --> Idle
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class Stream hero;

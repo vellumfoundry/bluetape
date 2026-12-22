@@ -1,0 +1,58 @@
+Vellum BlueTape: third-party notices
+
+These components retain their own licenses. The full texts are included in
+this directory. Keep these notices with the plugin when redistributing it.
+
+inMusic MPC Plugin SDK v1.2
+Copyright (c) 2026 inMusic Brands, Inc.
+MIT: inMusic-MPC-Plugin-SDK-MIT.txt
+https://github.com/inmusic-software/mpc-plugin-builder-sdk/tree/0e1866d2bb7d7527b4a1bde532aa754516bd0544
+Vellum modified mpc_plugin.h for program selection, host synchronization,
+session-only controls, project state recall and bounded pin labels.
+
+Google libsbc (Bluetooth SBC decoding)
+Copyright 2022 Google LLC
+Upstream author credit: Antoine SOULIER, Tempow / Google LLC
+Apache License, Version 2.0: google-libsbc-Apache-2.0.txt
+https://github.com/google/libsbc/tree/6e505650145c9973d08a0bdd5e5f5e1914305e40
+Vellum modified bits.c, sbc.c and sbc.h for C++17 compatibility and
+initialized decoder scale values in sbc.c.
+
+Signalsmith Stretch 1.4.0 (time stretching and pitch shifting)
+Copyright (c) 2022 Geraint Luff / Signalsmith Audio Ltd.
+MIT: signalsmith-stretch-MIT.txt
+https://github.com/Signalsmith-Audio/signalsmith-stretch/tree/a670068d9aeb64913331d5cc29337b19a457a7df
+
+Signalsmith Linear 0.6.6 (FFT and STFT)
+Copyright (c) 2025 Signalsmith Audio
+MIT: signalsmith-linear-MIT.txt
+https://github.com/Signalsmith-Audio/linear/tree/7bb1c8f36794d6980080ce817c91f8da8fe56a66
+
+Signalsmith DSP (window functions incorporated in Linear)
+Copyright (c) 2021 Geraint Luff / Signalsmith Audio Ltd.
+MIT: signalsmith-dsp-MIT.txt
+https://github.com/Signalsmith-Audio/dsp
+
+Runtime notices for builds made with the SDK's default Zig toolchain:
+
+Zig compiler support code
+Copyright (c) Zig contributors
+MIT: zig-MIT.txt
+https://ziglang.org/
+
+LLVM Project C++ runtimes: libc++, libc++abi and libunwind
+Apache License 2.0 with LLVM exceptions and accompanying notices:
+llvm-libcxx.txt, llvm-libcxxabi.txt, llvm-libunwind.txt
+https://llvm.org/
+
+Open MPC packaging scripts (when included in per-CPU archives)
+install.sh, uninstall.sh and plugin_list.awk
+Copyright (c) 2026 sd88me
+MIT: open-mpc-MIT.txt
+https://github.com/open-mpc/mpc-vst-plugins/tree/d4340b735928a45df1495158c3c875bf51b01114/tools/release
+
+MPC and Akai Professional are trademarks of inMusic Brands, Inc.
+VST is a trademark of Steinberg Media Technologies GmbH.
+The Bluetooth word mark is a registered trademark of Bluetooth SIG, Inc.
+BlueTape is an independent Vellum project, not affiliated with or
+endorsed by those organizations.

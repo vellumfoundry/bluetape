@@ -1,0 +1,18 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: From Bluetooth to a kit or a loop
+    accDescr: Record once, then grab a sample, save the buffer, or print a practice loop.
+    S["SPEAKER: stream Bluetooth audio<br/>with REC BUFFER on"] --> R["Rolling RAM buffer"]
+    R --> C["CAPTURE: audition and GRAB<br/>up to 32 seconds"]
+    C --> A["SAMPLE: shape the whole grab"]
+    A --> L["SLICE: edit individual chops"]
+    L --> E["EXPORT: GRAB or PAD"]
+    E --> K["Drum program and WAVs<br/>or WAVs only"]
+    R --> F["EXPORT: FULL"]
+    F --> W["One buffer WAV"]
+    R --> P["PRACTICE: loop a section<br/>and set speed, pitch and focus"]
+    P --> X["EXPORT LOOP"]
+    X --> B["One practice WAV"]
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class K,W,B hero;

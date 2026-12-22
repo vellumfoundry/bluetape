@@ -1,0 +1,23 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Choose what EXPORT writes
+    accDescr: FULL saves history directly. GRAB and PAD use the sample bank and can produce WAV files or a drum program.
+    Dest["Set TO and DIR<br/>Check the drive preview"] --> Source{"SOURCE"}
+    Source -- "FULL" --> Buffer["Entire available buffer<br/>One WAV, no sample processing"]
+    Source -- "GRAB" --> All["Current grab and slice map"]
+    Source -- "PAD" --> One["Select one SLICE"]
+    All --> Audio
+    One --> Audio
+    Audio["PAD AUDIO: FULL GRAB for the whole sample<br/>or TRIMMED for slice audio"] --> Target{"TARGET"}
+    Target -- "WAV" --> Files["WAV files only"]
+    Target -- "NEW KIT" --> New["Start a new program"]
+    Target -- "ADD KIT" --> Add["Use the active kit<br/>or start one if empty"]
+    New --> Map
+    Add --> Map
+    Map["Choose TARGET PAD and PAD CHOKE<br/>Program plus WAV files"] --> Save
+    Files --> Save
+    Buffer --> Save["Tap EXPORT TO MPC"]
+    Save -- "Success" --> Receipt["Read the saved location<br/>Tap OK to dismiss"]
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class Save,Receipt hero;

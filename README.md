@@ -1,0 +1,52 @@
+![Vellum BlueTape, Bluetooth streaming and sampling](docs/img/bluetape.png)
+
+**BlueTape lets you play music from your phone through your MPC over Bluetooth.** Leave the charger plugged in.
+
+With **Rec Buffer** on, you can grab the last four bars and play them on the pads. Or loop a guitar part and slow it down without changing the pitch.
+
+[Install](#install) · [See all six pages](docs/features.md) · [Compatibility](docs/testing.md)
+
+## Install
+
+You need a compatible Bluetooth-equipped standalone MPC running **MPC OS 3.10.1 or later**. BlueTape adds the audio receiver. Support depends on the model and firmware. The same download covers 32-bit and 64-bit MPCs.
+
+BlueTape keeps the name **BT Sampler** on the MPC so existing projects can find it. If you already have BT Sampler, [back up your exports before updating](#before-you-update).
+
+1. In **Releases**, download `bluetape-3.4.0-mpc-sdk.zip`, not the source code or a single-CPU archive.
+2. Unzip it. Copy the whole `Vellum - VST - BT Sampler` folder into `VST2 Plugins` at the top of an SD card, USB drive or internal drive. Create `VST2 Plugins` if needed.
+3. In **Preferences > Enhancements (Beta)**, turn on **Enable Enhancements** and **External Plugin Support**. Save your work and restart.
+4. Add a plugin instrument track and choose **External Plugins > BT Sampler**. Look for the BlueTape cassette.
+
+![BlueTape tile in the MPC browser](skins/browser_images/soundsmode.png)
+
+## Your first kit
+
+![Speaker page preview with Bluetooth audio streaming and the recording buffer running](docs/img/speaker.png)
+
+- **Speaker:** Start with the volume low. Turn Bluetooth on if needed. Tap **Pair Mode**, select the MPC on your phone, then turn Pair Mode off. Leave **Rec Buffer** on and play some music.
+- **Capture:** Let a few bars go by. Tap **Grab**. Try the pads or tap **Play Slice** on Slice. For sequential pads, set Pad Perform to **Chromatic C1** (A01 = MIDI note 36).
+- **Export:** Choose **Grab** and **New Kit**. Check the drive, tap **Export to MPC**, then open the saved `.xpm` in the MPC browser. Keep the WAV files with it.
+
+## Playing along
+
+Open **Practice** and drag the loop handles around the part you're learning. **Speed** slows it down. If the guitars are tuned to E♭ and yours is in standard tuning, set **Pitch** to **+1 st**. Use **Fine Tune** if the recording is a little off A440.
+
+![Practice page preview with a four-bar loop at 85% speed](docs/img/practice.png)
+
+*Rendered from the skin with demo data. [More ways to use BlueTape](docs/user-workflows.md).*
+
+## Before you update
+
+Back up projects and any files in the plugin's `Exports` folder. Replace the whole plugin folder and restart. To uninstall, remove that folder after backing it up.
+
+Bluetooth audio depends on the model and firmware, not just Bluetooth MIDI. Both CPU builds are simulator-tested. See [hardware reports and troubleshooting](docs/testing.md) before relying on a specific device. Use only audio you have permission to sample.
+
+## Open source
+
+Build and test with `python3 scripts/build.py`. [Contributing](CONTRIBUTING.md) · [How it works](docs/architecture.md) · [Changes](CHANGELOG.md)
+
+Thanks to inMusic for the MPC Plugin SDK, Antoine Soulier and Google's libsbc contributors, Geraint Luff and Signalsmith Audio for time stretching, and the [Open MPC](https://open-mpc.github.io/) community for its tools and documentation. The skin uses backplates made with Google's Nano Banana. AI coding assistants helped develop the plugin.
+
+[MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Research and design credits](docs/references.md)
+
+An independent community instrument. Not affiliated with or supported by Akai Professional or inMusic.

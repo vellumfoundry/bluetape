@@ -1,0 +1,13 @@
+build/
+dist/
+/.sdk/
+__pycache__/
+
+# OS cruft
+.DS_Store
+Thumbs.db
+
+# Private planning notes, not release documentation
+/docs/PUBLISHING_PLAN.md
+/docs/review-params-ui-2026-12-20.md
+/docs/diagrams/.sync_release.py

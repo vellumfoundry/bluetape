@@ -1,0 +1,22 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Audio paths and file outputs
+    accDescr: The live speaker, tape audition, practice loop and sampler feed the mix. Export reads source buffers, not the mix.
+    BT["Bluetooth worker<br/>A2DP, SBC, loss concealment"] --> Queue["Adaptive jitter buffer"]
+    Queue --> Live["Live pitch and focus<br/>Speaker EQ and monitor gain"]
+    Queue -- "REC BUFFER" --> Ring["Rolling stereo history"]
+    Ring --> Tape["CAPTURE audition"]
+    Ring --> Loop["PRACTICE loop<br/>Stretch, pitch and focus"]
+    Ring -- "GRAB" --> Bank["Sample bank<br/>SAMPLE focus and slice table"]
+    Bank --> Voices["Sample audition and pads<br/>Tuning, FX and envelope"]
+    Live --> Mix
+    Tape --> Mix
+    Loop --> Mix
+    Voices --> Mix
+    Drums["Practice drums"] --> Mix["MASTER and soft limiter<br/>Stereo output"]
+    Ring -- "FULL" --> Raw["Buffer WAV"]
+    Ring -- "EXPORT LOOP" --> Prac["Offline focus, speed and pitch<br/>Practice WAV"]
+    Bank -- "GRAB or PAD" --> Program["Offline sample processing<br/>WAVs and optional .xpm"]
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class Ring,Bank,Mix hero;

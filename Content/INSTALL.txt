@@ -1,0 +1,24 @@
+Vellum BlueTape
+
+Play music from your phone through your MPC over Bluetooth.
+BlueTape keeps the name BT Sampler on the MPC so existing projects
+can still find it. Look for the cassette in the plugin browser.
+
+1. Use a compatible Bluetooth-equipped standalone MPC on OS 3.10.1 or later.
+   In Preferences > Enhancements (Beta), turn on Enable Enhancements
+   and External Plugin Support.
+2. Unzip the download. Copy the entire Vellum - VST - BT Sampler folder
+   into VST2 Plugins at the top of an SD card, USB drive or internal drive.
+   Create VST2 Plugins if needed. Keep the folder name and contents intact.
+3. Connect the drive. Save your work, restart the MPC, then open an
+   instrument track and select External Plugins > BT Sampler.
+4. Start with the volume low. On Speaker, switch on Bluetooth and Pair Mode.
+   Choose the MPC on your phone, then turn Pair Mode off and play audio.
+   On Capture, tap Grab. On Slice, tap Play Slice to hear the first chop.
+
+No extra drive is required. Check the destination in Export before saving.
+For updates, back up projects and the plugin's Exports folder first.
+Replace the existing plugin folder, save your work and restart the MPC.
+Remove the same folder to uninstall.
+
+Independent community software. Use audio you have permission to sample.

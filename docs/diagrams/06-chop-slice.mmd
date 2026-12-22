@@ -1,0 +1,19 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Choose a slice mode and edit chops
+    accDescr: CAPTURE sets the slice layout. SLICE edits the current chop and controls sampler playback.
+    Count["CAPTURE: choose 8 / 16 / 32 / 64 slices"] --> Mode{"SLICE MODE"}
+    Mode -- "GRID" --> Grid["Rhythmic divisions<br/>with onset and zero-crossing adjustment"]
+    Mode -- "AUTO" --> Auto["Detect attacks<br/>using AUTO SENSE"]
+    Mode -- "KEYS" --> Keys["Grid divisions<br/>Play one slice chromatically"]
+    Grid --> Select
+    Auto --> Select
+    Keys --> Select
+    Select["SLICE: select a chop<br/>VIEW: ALL or ZOOM"] --> Trim["Edit START and END"]
+    Trim --> Sound["Set PITCH, LEVEL,<br/>REVERSE and LOOP"]
+    Sound --> Test["PLAY SLICE and check the pads"]
+    Test -. "Adjust" .-> Trim
+    Test --> Save["EXPORT: GRAB or PAD"]
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class Test hero;

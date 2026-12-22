@@ -1,0 +1,14 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Six tabs in screen order
+    accDescr: Tab order is independent of workflow. PRACTICE can use the rolling buffer without a grab.
+    T1["1 · SPEAKER<br/>Connect, monitor and record"]
+    T2["2 · CAPTURE<br/>Find a phrase and choose a slice layout"]
+    T3["3 · SAMPLE<br/>Audition and shape the whole grab"]
+    T4["4 · SLICE<br/>Adjust individual chops"]
+    T5["5 · EXPORT<br/>Save a kit, pad, grab or buffer"]
+    T6["6 · PRACTICE<br/>Loop, rehearse and print a WAV"]
+    T1 --- T2 --- T3 --- T4 --- T5 --- T6
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class T3,T6 hero;

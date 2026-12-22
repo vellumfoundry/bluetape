@@ -1,0 +1,17 @@
+%%{init: {"theme":"base","themeVariables":{"background":"transparent","primaryColor":"#2b2416","primaryBorderColor":"#c9a24b","primaryTextColor":"#f3e9d2","lineColor":"#c9a24b","edgeLabelBackground":"#2b2416","clusterBkg":"#241d12","clusterBorder":"#c9a24b","noteBkgColor":"#241d12","noteTextColor":"#f3e9d2","textColor":"#f3e9d2","fontFamily":"Arial, sans-serif","fontSize":"15px"},"htmlLabels":false,"flowchart":{"wrappingWidth":310,"nodeSpacing":28,"rankSpacing":32,"padding":12},"themeCSS":".edgeLabel rect {opacity: 1 !important;}"}}%%
+flowchart TD
+    accTitle: BlueTape 3.4.0: Rehearse and print on PRACTICE
+    accDescr: Live monitoring and loop playback use separate timing. Only EXPORT LOOP prints the practice settings.
+    Source["Live Bluetooth"] --> Live["Monitor at source speed<br/>with Practice pitch and focus"]
+    Source -- "REC BUFFER" --> History["Rolling RAM buffer"]
+    History --> Range["Set loop edges or move the region<br/>FULL / 1M / 15S"]
+    Marks["Bookmarks A to D"] -. "Recall" .-> Range
+    Range -. "SET BOOKMARK" .-> Marks
+    Range --> Settings["SPEED 50 to 130%<br/>PITCH, FINE TUNE and STEM FOCUS"]
+    Settings --> Hear["PLAY / PAUSE or RESTART<br/>Listen to the loop"]
+    Pads["PAD MODE<br/>Chops / Remote / Drums"] -. "Play along or control" .-> Hear
+    Settings --> Print["EXPORT LOOP<br/>Up to 90 seconds of source"]
+    Print --> Wav["One processed WAV<br/>No pad performance"]
+
+    classDef hero fill:#3a2f1b,stroke:#c9a24b,color:#f5e9c8,stroke-width:2px;
+    class Hear,Print hero;
