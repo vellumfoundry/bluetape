@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BlueTape by Vellum | Free Bluetooth streaming and sampling for MPC</title>
+  <meta name="description" content="Play music from your phone through your standalone MPC over Bluetooth. Grab samples, chop to pads and slow down practice loops. Free and open source.">
+  <meta name="theme-color" content="#35101a">
+  <link rel="canonical" href="https://vellumfoundry.github.io/bluetape/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Vellum Foundry">
+  <meta property="og:title" content="BlueTape | Bluetooth streaming and sampling for MPC">
+  <meta property="og:description" content="Play music from your phone through your MPC. Sample it right there on the pads. A free, open-source instrument by Vellum.">
+  <meta property="og:url" content="https://vellumfoundry.github.io/bluetape/">
+  <meta property="og:image" content="https://vellumfoundry.github.io/bluetape/assets/social.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Vellum BlueTape, a cream and blue cassette on a burgundy sleeve. Bluetooth streaming and sampling for standalone MPC.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/seal.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dmsans.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="zoom" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  </svg>
+  <a class="skip" href="#product">Skip to BlueTape</a>
+  <main>
+  <div class="jacket grain">
+    <header class="container">
+      <a class="brand" href="https://github.com/vellumfoundry"><img src="assets/foundry.svg" width="170" height="41" alt="Vellum Foundry"></a>
+      <nav aria-label="Main">
+        <a href="#screens">Screens</a>
+        <a href="#install">Install</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/vellumfoundry/bluetape" class="github">GitHub <svg aria-hidden="true"><use href="#external"/></svg></a>
+      </nav>
+    </header>
+
+    <div id="product" class="container hero">
+      <div class="intro">
+        <p class="eyebrow">
+          <svg viewBox="0 0 20 28" aria-hidden="true"><path d="m3 7 14 14-7 6V1l7 6L3 21"/></svg>
+          Bluetooth streaming &amp; sampling
+        </p>
+        <h1><img src="assets/bluetape.svg" width="690" height="152" alt="BlueTape"></h1>
+        <p class="pitch">Play music from your phone through your MPC over Bluetooth. Grab a few bars, chop them to pads, or slow down a loop to play along.</p>
+        <div class="actions">
+          <a class="download" href="https://github.com/vellumfoundry/bluetape/releases/download/v3.4.0/bluetape-3.4.0-mpc-sdk.zip" aria-label="Free download of BlueTape 3.4.0 for MPC, ZIP, 8.9 MB">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></svg>
+            Free download
+          </a>
+          <a class="watch" href="assets/tour.mp4">
+            <span class="circle"><svg aria-hidden="true"><use href="#play"/></svg></span>
+            Watch tour <span class="duration">0:26</span>
+          </a>
+        </div>
+        <p class="specs"><a href="https://github.com/vellumfoundry/bluetape/releases/tag/v3.4.0">v3.4.0</a> <b>·</b> 8.9 MB <b>·</b> <a href="#install">MPC OS 3.10.1+</a></p>
+      </div>
+
+      <div class="deck">
+        <button type="button" class="cassette" aria-label="Play the built-in demo loop" disabled>
+          <img class="shell" src="assets/cassette-1280.webp" srcset="assets/cassette-640.webp 640w, assets/cassette-1280.webp 1280w" sizes="(max-width: 799px) 80vw, (min-width: 1370px) 580px, 43vw" width="1280" height="819" alt="BlueTape side A cassette with blue stripes, an ivory label and brass screws" fetchpriority="high">
+          <span class="reel left"></span><span class="reel right"></span>
+        </button>
+        <button type="button" class="transport" hidden>
+          <span class="circle">
+            <svg class="start" aria-hidden="true"><use href="#play"/></svg>
+            <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg>
+          </span>
+          <span class="wave" aria-hidden="true"></span>
+          <span class="label">Play demo loop</span>
+        </button>
+        <audio src="assets/demo.mp3" preload="none" loop></audio>
+        <noscript><audio src="assets/demo.mp3" controls preload="none" aria-label="Built-in demo loop"></audio></noscript>
+      </div>
+    </div>
+    <svg class="stripes" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+      <defs><path id="ribbon" d="M-4 548H520C823 548 813 193 1135 193H1444"/></defs>
+      <use href="#ribbon" stroke="#163e59" y="-18"/>
+      <use href="#ribbon" stroke="#377899"/>
+      <use href="#ribbon" stroke="#86b4c6" y="18"/>
+    </svg>
+  </div>
+
+  <div class="paper grain">
+    <section id="screens" class="container screens" aria-labelledby="inside">
+      <h2 id="inside" class="ornament">Inside BlueTape</h2>
+      <nav class="selectors" aria-label="BlueTape screens">
+        <a href="img/speaker.png" aria-current="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3ZM16 8q3 4 0 8m3-11q6 7 0 14"/></svg>Speaker
+        </a>
+        <a href="img/capture.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>Capture
+        </a>
+        <a href="img/sample.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14m4-17v20m4-15v10m4-13v16m4-10v4"/></svg>Sample
+        </a>
+        <a href="img/slice.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 12 12m-12-4L20 4"/></svg>Slice
+        </a>
+        <a href="img/export.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M4 13v7h16v-7"/></svg>Export
+        </a>
+        <a href="img/practice.png">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11V9a4 4 0 0 1 4-4h14l-4-4m4 4-4 4m4 4v2a4 4 0 0 1-4 4H3l4 4m-4-4 4-4"/></svg>Practice
+        </a>
+      </nav>
+      <div class="viewer">
+        <a class="screen" href="img/speaker.png" aria-label="Enlarge Speaker screenshot">
+          <img src="assets/speaker.webp" alt="Speaker on MPC Live III with stereo meters and Rec Buffer running" width="1280" height="628">
+          <span><svg aria-hidden="true"><use href="#zoom"/></svg></span>
+        </a>
+        <div class="notes">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="index"><span class="number">01</span> / 06</p>
+            <article data-alt="Speaker on MPC Live III with stereo meters and Rec Buffer running">
+              <h3>Use your MPC as a Bluetooth speaker.</h3>
+              <p>Pair your phone and press play. Adjust the bass, mids and treble on the MPC. If you just want to listen, that’s it.</p>
+            </article>
+            <article hidden data-alt="Capture showing eight bars highlighted at 115.1 BPM, ready to split into 16 slices">
+              <h3>Grab the part you just heard.</h3>
+              <p>Leave Rec Buffer on while you listen. Grab the last few bars, or move back through the recording and preview a section before you commit.</p>
+            </article>
+            <article hidden data-alt="Sample with a 16-second waveform and tuning, focus, filter and envelope controls">
+              <h3>Shape the whole sample.</h3>
+              <p>Change the tuning, filter out the lows or add a little drive. Use Stem Focus to bring a part of the stereo mix forward before you chop.</p>
+            </article>
+            <article hidden data-alt="Slice showing trim markers around a 1.03-second chop on pad A11">
+              <h3>Put the chops on the pads.</h3>
+              <p>Split the sample evenly or let Auto find the hits. Tap a pad to trim, tune, reverse or loop just that slice. Play up to 64 chops across banks A to D.</p>
+            </article>
+            <article hidden data-alt="Export set to New Kit with 16 chops assigned to pads A01 through A16">
+              <h3>Keep the kit.</h3>
+              <p>Save your chops as an MPC drum program with its WAV files. Or export the full rolling recording as a single WAV to work on later.</p>
+            </article>
+            <article hidden data-alt="Practice looping eight bars at 69 percent speed, from 119.8 to 82.7 BPM">
+              <h3>Learn the line at your speed.</h3>
+              <p>Loop a phrase and slow it down without changing pitch. If the recording is in E&#9837; and your guitar is in standard tuning, take it up one semitone.</p>
+            </article>
+          </div>
+          <div class="arrows" hidden>
+            <button type="button" aria-label="Previous screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <button type="button" aria-label="Next screen"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="credit">Screen captures from MPC Live III <span>·</span> MPC OS 3.11.0.12</p>
+    </section>
+    <section class="container install" id="install" aria-labelledby="setup">
+      <h2 id="setup">Install BlueTape</h2>
+      <p>For standalone MPCs with compatible Bluetooth audio hardware and MPC OS 3.10.1 or newer. The same ZIP includes both 32-bit and 64-bit builds.</p>
+      <ol>
+        <li><h3>Copy the folder</h3>Unzip the <a href="#product">free download</a>. Put the entire <strong>Vellum - VST - BT Sampler</strong> folder inside <strong>VST2 Plugins</strong> at the top of your SD card, USB drive or internal drive. Create <strong>VST2 Plugins</strong> if needed.</li>
+        <li><h3>Enable plugins</h3>In <strong>Preferences → Enhancements (Beta)</strong>, turn on <strong>Enable Enhancements</strong> and <strong>External Plugin Support</strong>. Save your work and restart the MPC.</li>
+        <li><h3>Find the cassette</h3>Add an instrument track. In <strong>External Plugins</strong>, select <strong>BT Sampler</strong>. Start with the volume low. On Speaker, turn on Bluetooth and Pair Mode. Select the MPC on your phone, then turn Pair Mode off.</li>
+      </ol>
+      <p class="update">Updating? Back up your projects and the plugin’s <strong>Exports</strong> folder before replacing it.</p>
+    </section>
+    <section id="faq" class="container faq" aria-labelledby="questions">
+      <h2 id="questions">Questions</h2>
+      <div>
+        <details>
+          <summary>Will it work on my MPC?</summary>
+          <p>BlueTape was tested on an MPC Live III running 3.11.0.12. Other standalone models need a compatible adapter and Bluetooth audio services in the firmware. Bluetooth MIDI alone isn’t enough. Check the <a href="https://github.com/vellumfoundry/bluetape/blob/main/docs/testing.md">compatibility notes</a>.</p>
+        </details>
+        <details>
+          <summary>Why is it called BT Sampler on the MPC?</summary>
+          <p>That’s the original name. We kept it so your projects can still find the instrument. Look for the <a href="img/browser.png">BlueTape cassette in the browser</a>.</p>
+        </details>
+        <details>
+          <summary>Why do the pads start on Bank C?</summary>
+          <p>The MPC chooses the bank. Press <strong>Pad Bank A</strong>. If the chops play out of order, open Pad Perform, select Custom, then check the <a href="https://github.com/vellumfoundry/bluetape#set-up-the-pads">Chromatic C1 note map</a>. For listening alone, skip pad setup.</p>
+        </details>
+        <details>
+          <summary>How much audio can I grab?</summary>
+          <p>The rolling buffer holds up to four minutes on 32-bit MPCs or ten minutes on 64-bit MPCs, less if memory is tight. Grab up to 16 bars or 32 seconds at a time. Save the full recording as a WAV before leaving the project if you want to keep it.</p>
+        </details>
+        <details>
+          <summary>Is it really free?</summary>
+          <p>Yes. No account, subscription or sign-up. The <a href="https://github.com/vellumfoundry/bluetape">source code</a> and <a href="https://github.com/vellumfoundry/bluetape/blob/main/THIRD_PARTY_NOTICES.md">credits</a> are on GitHub. Use audio you have permission to sample.</p>
+        </details>
+        <details>
+          <summary>Why did you make BlueTape?</summary>
+          <p>I wanted to play music and grab samples from my phone through my MPC over Bluetooth. That was the whole idea.</p>
+          <p>I could already do that over USB-C. Unfortunately, that's also where the charger goes.</p>
+          <p>I also play guitar. Sometimes I need to slow a fast line down to figure it out. Other times the guitars are tuned down to E♭ or the recording is a little off A440, and it's easier to change the pitch of the recording than to retune my guitar.</p>
+          <p>So there's a practice tab now, too.</p>
+        </details>
+      </div>
+    </section>
+  </div>
+  </main>
+  <footer class="grain">
+    <div class="container">
+      <a class="brand" href="https://github.com/vellumfoundry"><img src="assets/foundry.svg" width="170" height="41" alt="Vellum Foundry"></a>
+      <p>Independent community software.<br>Not affiliated with Akai Professional or inMusic.</p>
+      <a href="https://github.com/vellumfoundry/bluetape/issues">Report an issue</a>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+  <dialog id="movie" aria-label="BlueTape screen tour">
+    <div class="dialog-bar"><span>Screen tour · MPC Live III</span><button type="button" aria-label="Close video"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <video controls playsinline preload="none" src="assets/tour.mp4" aria-label="Six real MPC Live III screenshots with BlueTape's built-in instrumental loop"></video>
+    <p>Live III screenshots · Soundtrack: BlueTape’s built-in demo loop</p>
+  </dialog>
+  <dialog id="still" aria-label="Screen detail">
+    <div class="dialog-bar"><span></span><button type="button" aria-label="Close screenshot"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+    <div class="zoomed"><img alt="" width="1280" height="628"></div>
+  </dialog>
+</body>
+</html>
