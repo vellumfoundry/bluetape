@@ -17,11 +17,18 @@ BlueTape keeps the name **BT Sampler** on the MPC so existing projects can find 
 3. In **Preferences > Enhancements (Beta)**, turn on **Enable Enhancements** and **External Plugin Support**. Save your work and restart.
 4. Add a plugin instrument track and choose **External Plugins > BT Sampler**. Look for the BlueTape cassette.
 
-![BlueTape tile in the MPC browser](skins/browser_images/soundsmode.png)
+![BlueTape cassette tile](skins/browser_images/soundsmode.png)
+
+<details>
+<summary>Show BlueTape in the MPC Live III instrument browser</summary>
+
+![BlueTape selected in the first column of the third row on the Instruments screen](docs/img/browser.png)
+
+</details>
 
 ## Your first kit
 
-![Speaker page preview with Bluetooth audio streaming and the recording buffer running](docs/img/speaker.png)
+![Speaker on the MPC Live III with both Bluetooth level meters active and nine seconds recorded](docs/img/speaker.png)
 
 - **Speaker:** Start with the volume low. Turn Bluetooth on if needed. Tap **Pair Mode**, select the MPC on your phone, then turn Pair Mode off. Leave **Rec Buffer** on and play some music.
 - **Capture:** Let a few bars go by. Tap **Grab**. Try the pads or tap **Play Slice** on Slice. For sequential pads, set Pad Perform to **Chromatic C1** (A01 = MIDI note 36).
@@ -31,9 +38,9 @@ BlueTape keeps the name **BT Sampler** on the MPC so existing projects can find 
 
 Open **Practice** and drag the loop handles around the part you're learning. **Speed** slows it down. If the guitars are tuned to E♭ and yours is in standard tuning, set **Pitch** to **+1 st**. Use **Fine Tune** if the recording is a little off A440.
 
-![Practice page preview with a four-bar loop at 85% speed](docs/img/practice.png)
+![Practice on the MPC Live III with an eight-bar loop selected and speed set to 69%](docs/img/practice.png)
 
-*Rendered from the skin with demo data. [More ways to use BlueTape](docs/user-workflows.md).*
+Here the loop slows from 119.8 to 82.7 BPM without changing pitch. [More ways to use BlueTape](docs/user-workflows.md).
 
 ## Before you update
 

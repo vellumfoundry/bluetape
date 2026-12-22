@@ -2,9 +2,15 @@
 
 BlueTape adds Bluetooth audio reception to compatible standalone MPCs on MPC OS 3.10.1 or newer. It needs access to the adapter and the firmware's Bluetooth media services. Bluetooth MIDI alone doesn't tell you whether those services are available.
 
-The [MPC Live III report](../tested.json) covers the 3.4.0 instrument on MPC OS 3.11.0.12 before the BlueTape artwork was added. The new headers and browser tile still need a hardware check. The [six-page tour](features.md) uses simulated data.
-
 Reports from both older 32-bit and newer 64-bit devices are welcome. The Akai Force and desktop DAWs are not release targets.
+
+## MPC Live III
+
+On December 22, 2026, we installed BlueTape 3.4.0 on the internal NVMe drive of an [MPC Live III (Gen2) running MPC OS 3.11.0.12](../tested.json). All 235 files read back from the drive matched the installer byte for byte.
+
+The [cassette tile](img/browser.png), BlueTape headers and Practice dividers all displayed correctly. The [six-page tour](features.md) shows the same session, from the stereo meters moving during Bluetooth playback to an eight-bar loop set to 69% speed. We checked the New Kit settings on Export without writing a kit.
+
+Installer SHA-256: `19f211de02b2b30c32859dd8f0aca64caf177fef3e46141edcb6fa7af2cb5353`
 
 ## Troubleshooting
 
