@@ -184,9 +184,48 @@ for tab in tabs:
 
 links = read_json(skins / "Q-Links.json")
 maps = links["Screen Mode Q-Links"]["map"]
-check(len(maps) == len(tabs), "Missing Q-Link bank")
-for index, q in enumerate(maps, 1):
-    check(q["Tab"] == index and q["Bank Direction"] == "RowTopDown", "Q-Link row order")
+check(links == read_json("skins/Q-Links.json"), "Stale built Q-Link map")
+check(not list(skins.glob("Q-Links - *.json")), "Unverified device-specific Q-Link override")
+check(len(maps) == len(tabs), "Expected exactly one Q-Link map per screen")
+# Independent of the generator: check the physical rows in screen order.
+# Unassigned slots matter too, especially next to destructive touch actions.
+expected_rows = {
+    "SPEAKER": ("master bass mid treble", "- - mon_mode rec_buf"),
+    "CAPTURE": ("tape_pos - - -", "grab_bars bpm_mode grab_bpm -"),
+    "SAMPLE": (
+        "pitch fine sample_stem sample_stem_amt",
+        "cutoff reso drive lofi",
+        "attack decay sustain release",
+    ),
+    "SLICE": (
+        "sl_start sl_end edit_slice grid_shift",
+        "sl_pitch sl_level play_mode slice_zoom",
+        "sl_rev sl_loop - -",
+    ),
+    "EXPORT": (
+        "export_mode pad_audio_mode export_target -",
+        "edit_slice target_pad export_choke -",
+        "export_folder sample_stem - -",
+    ),
+    "PRACTICE": ("prac_speed prac_pitch prac_fine -", "prac_focus prac_focus_amt prac_pads -"),
+}
+for index, (tab, entry) in enumerate(zip(tabs, maps)):
+    name = tab["tabName"]
+    check(
+        entry["Tab"] == tab["fnKeyIndex"] + 1 == index + 1
+        and entry["SubTab"] == tab["fnKeySubIndex"] + 1 == 1
+        and entry["Bank Direction"] == "RowTopDown",
+        f"Wrong Q-Link bank for {name}",
+    )
+    rows = expected_rows[name]
+    for r, first in enumerate((13, 9, 5, 1)):
+        expected = rows[r].split() if r < len(rows) else ["-"] * 4
+        actual = [entry["Q-Links"][f"Q-Link {n}"] for n in range(first, first + 4)]
+        check(
+            actual == [-1 if param == "-" else ids.index(param) for param in expected],
+            f"{name} Q-Link row {r + 1}: expected {expected}, got indices {actual}",
+        )
+
 buttons = set(
     "bt_prev bt_play bt_next grab_now export_kit tap_tempo flip_pads normalize purge_buf "
     "jump_live new_kit_btn undo_pad play_slice prac_bm_set prac_export_loop prac_step_run "

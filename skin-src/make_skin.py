@@ -2585,23 +2585,27 @@ def build_tui(params):
     )
 
 
-def build_qlinks(params):
+def build_qlinks(params, tabs):
+    # Resolve controls by the actual TUI tab name. The MPC numbers Q-Link
+    # tabs from 1, but the function keys in the TUI start at 0.
+    pages = {pg["name"]: pg for pg in PAGES}
     entries = []
-    for ti, pg in enumerate(PAGES):
-        assigned = {}
-        for r, c, _w, pname, _l, _sx, _sw in mapped_controls(pg, params):
-            assigned[G.slot_qlink(r, c)] = params[pname]["index"]
+    for tab in tabs:
+        pg = pages.pop(tab["tabName"])
+        assigned = {
+            G.slot_qlink(r, c): params[pname]["index"]
+            for r, c, _w, pname, _l, _sx, _sw in mapped_controls(pg, params)
+        }
         entries.append(
             G.obj(
-                ("Tab", ti + 1),
-                ("SubTab", 1),
+                ("Tab", tab["fnKeyIndex"] + 1),
+                ("SubTab", tab["fnKeySubIndex"] + 1),
                 ("Bank Direction", "RowTopDown"),
-                (
-                    "Q-Links",
-                    G.Obj(("Q-Link %d" % q, assigned.get(q, -1)) for q in range(1, 17)),
-                ),
+                ("Q-Links", G.Obj(("Q-Link %d" % q, assigned.get(q, -1)) for q in range(1, 17))),
             )
         )
+    if pages:
+        raise ValueError("Missing TUI tabs: " + ", ".join(pages))
     prog_layout = [
         ("Master", "Bass", "Mid", "Treble"),
         ("Slice Start", "Slice End", "Slice #", "Grid Shift"),
@@ -2721,7 +2725,8 @@ def main():
     skins_dir = os.path.join(PROJECT, "skins")
     os.makedirs(skins_dir, exist_ok=True)
     tui = G.dump_json(build_tui(params)) + "\n"
-    ql = G.dump_json(build_qlinks(params)) + "\n"
+    tabs = json.loads(tui)["pageData"]["tabs"]
+    ql = G.dump_json(build_qlinks(params, tabs)) + "\n"
     swift_script = os.path.join(HERE, "render_vellum_art.swift")
     build_dir = os.path.dirname(params_path)
     # Never empty the skin directory before the renderer has succeeded. Preserve
