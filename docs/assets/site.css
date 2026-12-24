@@ -123,6 +123,10 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
   border-color: var(--gold);
   color: var(--wine);
 }
+.catalog { margin-bottom: 12px; font-size: 15px; color: #f5e5d4; }
+.catalog a { color: var(--gold); font-weight: 650; text-decoration: underline; text-underline-offset: .32em; white-space: nowrap; }
+.catalog a:hover { color: #fff; }
+.catalog svg { width: .85em; height: .85em; vertical-align: -.06em; }
 .specs { font-size: 13px; color: #e2c4ab; letter-spacing: .035em; }
 .specs b { margin-inline: .48em; color: var(--gold); }
 .specs a:hover, header a:hover, footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .32em; }
