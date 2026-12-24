@@ -62,7 +62,9 @@ header, header nav, .github, .actions, .download, .watch, .eyebrow, .selectors, 
   align-items: center;
 }
 header {
-  min-height: 94px;
+  /* Safari can draw its toolbar over the top of the page. */
+  min-height: 124px;
+  padding-top: 30px;
   justify-content: space-between;
   border-bottom: 1px solid #ebbf7047;
 }
@@ -144,7 +146,7 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
   bottom: 0;
   left: 0;
   width: 100%;
-  height: calc(100% - 94px);
+  height: calc(100% - 124px);
   stroke-width: 18.5;
   stroke-linecap: butt;
   z-index: -1;
@@ -294,7 +296,7 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
 
 @media (max-width: 1050px) {
   .container { width: 89%; }
-  header { min-height: 82px; }
+  header { min-height: 112px; }
   .hero { padding-block: 68px 116px; }
   .deck { width: 94%; }
   .pitch { font-size: 17px; }
@@ -310,7 +312,7 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
   footer .container { gap: 20px; font-size: 13px; }
 }
 @media (max-width: 799px) {
-  header { min-height: 74px; }
+  header { min-height: 74px; padding-top: 0; }
   .brand img { width: 142px; }
   header nav { font-size: 14px; gap: 20px; }
   .github::before { display: none; }
