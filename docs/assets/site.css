@@ -57,7 +57,7 @@ svg { width: 1.35em; height: 1.35em; stroke: currentColor; stroke-width: 1.8; st
     linear-gradient(135deg, #350f1a, #4e1420 62%, #270b14);
   border-bottom: 1px solid #150408;
 }
-header, header nav, .github, .actions, .download, .watch, .eyebrow, .transport, .selectors, .selectors a, .arrows, .dialog-bar, footer .container {
+header, header nav, .github, .actions, .download, .watch, .eyebrow, .selectors, .selectors a, .arrows, .dialog-bar, footer .container {
   display: flex;
   align-items: center;
 }
@@ -93,7 +93,7 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
   max-width: min(90%, 24em);
   text-wrap: pretty;
 }
-.actions { gap: clamp(19px, 2.3vw, 34px); margin: 34px 0 17px; font-size: clamp(15px, 1.24vw, 18px); }
+.actions { flex-wrap: wrap; gap: 14px 16px; margin: 34px 0 17px; font-size: clamp(15px, 1.24vw, 18px); }
 .download {
   gap: .62em;
   color: #32171a;
@@ -107,7 +107,20 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
 .download svg { width: 1.22em; stroke-width: 2.2; }
 .download:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .download:active { transform: translateY(2px); }
-.watch { gap: .6em; font-weight: 620; padding-block: 7px; }
+.catalog { color: var(--gold); background: #2a0a1470; box-shadow: inset 0 0 0 2px var(--gold), 0 6px 13px #17030a40; }
+.catalog:hover { background: var(--gold); color: var(--wine); filter: none; }
+.catalog svg { width: .95em; height: .95em; }
+.watch {
+  position: absolute;
+  top: 113%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  min-height: 44px;
+  gap: .6em;
+  font-size: clamp(15px, 1.24vw, 18px);
+  font-weight: 620;
+}
 .duration { font-size: .78em; color: #e2c5ae; font-variant-numeric: tabular-nums; font-weight: 450; }
 .circle, .arrows button, .dialog-bar button, .screen span {
   display: inline-grid;
@@ -118,15 +131,11 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
 }
 .circle { width: 1.78em; aspect-ratio: 1; color: var(--gold); }
 .circle svg { width: .95em; height: .95em; }
-.watch:hover .circle, .transport:hover .circle, .playing .transport .circle {
+.watch:hover .circle {
   background: var(--gold);
   border-color: var(--gold);
   color: var(--wine);
 }
-.catalog { margin-bottom: 12px; font-size: 15px; color: #f5e5d4; }
-.catalog a { color: var(--gold); font-weight: 650; text-decoration: underline; text-underline-offset: .32em; white-space: nowrap; }
-.catalog a:hover { color: #fff; }
-.catalog svg { width: .85em; height: .85em; vertical-align: -.06em; }
 .specs { font-size: 13px; color: #e2c4ab; letter-spacing: .035em; }
 .specs b { margin-inline: .48em; color: var(--gold); }
 .specs a:hover, header a:hover, footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .32em; }
@@ -151,9 +160,9 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
   transition: transform .45s cubic-bezier(.2,.7,.2,1);
   border-radius: 5%;
 }
-.cassette:disabled { cursor: default; }
 @media (hover:hover) {
-  .cassette:enabled:hover { transform: translateY(-4px) rotate(-8deg); }
+  .cassette:hover { transform: translateY(-4px) rotate(-8deg); }
+  .cassette:hover .reel { animation-play-state: running; }
 }
 .shell { width: 100%; }
 .reel {
@@ -170,31 +179,6 @@ h1 { margin: 26px 0 22px -.25rem; width: 91%; filter: drop-shadow(0 6px 4px #1a0
 .reel.right { left: 71.6%; background-image: url("reel-1.webp"); animation-duration: 2.9s; }
 @keyframes wind {
   to { transform: rotate(-360deg); }
-}
-.playing .reel { animation-play-state: running; }
-.transport {
-  position: absolute;
-  top: 113%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  gap: 12px;
-  min-height: 44px;
-  padding-inline: 6px;
-  font-size: 13px;
-  font-weight: 580;
-  letter-spacing: .02em;
-  white-space: nowrap;
-  color: #f9dfbf;
-}
-.transport .circle { width: 26px; }
-.transport .pause, .playing .start { display: none; }
-.playing .pause { display: block; }
-.wave {
-  width: clamp(86px, 9vw, 136px);
-  height: 25px;
-  mask: center / contain no-repeat url("loop.svg");
-  background: linear-gradient(90deg, #ffdc88 var(--progress, 0%), #eed2acb3 0);
 }
 
 /* Liner notes */
@@ -336,11 +320,10 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
   .eyebrow { font-size: clamp(10px, 2.6vw, 13px); }
   h1 { margin: 19px auto 16px; width: min(96%, 450px); }
   .pitch { max-width: min(98%, 25em); font-size: clamp(16px, 3.7vw, 19px); margin-inline: auto; text-wrap: balance; }
-  .actions { margin: 24px 0 15px; gap: 25px; font-size: 16px; }
+  .actions { margin: 24px 0 15px; font-size: 16px; }
   .specs { font-size: 12px; }
   .deck { margin: clamp(46px, 9vw, 77px) 0 0; width: min(87%, 435px); transform: none; }
-  .transport { position: relative; top: auto; margin: clamp(24px, 5vw, 36px) 0 22px; }
-  .wave { width: 112px; }
+  .watch { position: relative; top: auto; margin: clamp(24px, 5vw, 36px) 0 22px; }
   .stripes { height: min(50vw, 290px); bottom: 80px; }
   .stripes use { stroke-width: 24; }
   .stripes use:first-of-type { transform: translateY(-5px); }
@@ -374,7 +357,7 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
   .github { gap: 3px; }
   .github svg { width: 12px; }
   header nav a[href="#faq"] { display: none; }
-  .actions { font-size: 15px; gap: 20px; }
+  .actions { font-size: 15px; gap: 12px; }
   .download { padding: .94em 1.25em; }
   footer .brand { width: 100%; }
   footer .container { padding-block: 32px; }
@@ -382,7 +365,7 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
 @media (max-width: 375px) {
   header .brand img { width: 105px; }
   header nav { font-size: 12px; gap: 12px; }
-  .actions { gap: 14px; font-size: 14px; }
+  .actions { font-size: 14px; }
   .download { padding: 1em; }
   .selectors a { font-size: 13px; }
   .selectors svg { display: none; }
@@ -392,5 +375,5 @@ dialog p { padding: 14px 20px; font-size: 14px; color: #ebd2b6; }
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
   .reel { display: none; }
-  .cassette:enabled:hover { transform: rotate(-10deg); }
+  .cassette:hover { transform: rotate(-10deg); }
 }
